@@ -30,7 +30,7 @@ const stilen = {
 export default function StatusKort() {
     return (
         <div style= {stilen.kort}>
-            <p style={stilen.dato}>01.08.2025 kl. 18.12</p>
+            <p style={stilen.dato}>01.08.2025 kl. 14.32</p>
                 <p style={stilen.liten}>Tatt av Alex Berg (leietaker)</p>
                 </div>
     );
