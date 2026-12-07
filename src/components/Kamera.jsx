@@ -1,24 +1,33 @@
-import { useRef } from "react";
+import { useState } from "react";
 import "./kamera.css";
 
 // Oppgave 1: Ta bilde knappen
+// Levering 2: bildet vises etter at det er tatt
 
 export default function Kamera() {
-  const filInput = useRef(null);
+  const [bilde, setBilde] = useState(null);
 
+  function handleBilde(e) {
+    const fil = e.target.files?.[0];
+    if (fil) setBilde(URL.createObjectURL(fil));
+  }
   return (
     <div className="kamera">
+      {bilde && (
+        <img src={bilde} alt="Bildet av ovnen" className="kamera-bilde" />
+      )}
+
       <label htmlFor="kamera-input" className="kamera-knapp">
         Ta bilde
       </label>
 
       <input
         id="kamera-input"
-        ref={filInput}
         type="file"
         accept="image/*"
         capture="environment"
-        hidden
+        className="kamera-input"
+        onChange={handleBilde}
       />
     </div>
   );
