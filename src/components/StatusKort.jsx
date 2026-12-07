@@ -1,7 +1,7 @@
 const farger = {
     venter: {
         fyll: "#FF9500", tekst: "#B25000", bakgrunn: "#FFF0DB", ikon: 18,
-        dato: "#000000", tattAv: "#6D6D72", 
+        dato: "#000000", tattAv: "var(--tekst-dempet)", 
     },
 
     bekreftet: {
@@ -13,7 +13,7 @@ const farger = {
 
 const stilen = {
     kort: {
-        background: "#FFF",
+        background: "var(--gruppe)",
         padding: "9px 16px 14px",
         fontFamily: "Inter, sans-serif",
         borderRadius: 12,
@@ -40,7 +40,7 @@ const stilen = {
     fontWeight: 400,
     lineHeight: "16px",
     margin: 0,
-    color: "#6D6D72",
+    color: "var(--tekst-dempet)",
     letterSpacing: 0,
    },
 
