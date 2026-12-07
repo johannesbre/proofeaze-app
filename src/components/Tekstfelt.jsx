@@ -33,7 +33,7 @@ export default function Tekstfelt({ onSend}) {
                 backgroundColor: '#F2F2F7',
                 color: '#000000',
                 font: 'inherit',
-                fontSize: 15,
+                fontSize: 16,
                 resize: 'vertical',
             }}
         />
@@ -46,7 +46,7 @@ export default function Tekstfelt({ onSend}) {
                 border: 0,
                 borderRadius: 14,
                 backgroundColor: kanSende ? '#007AFF' : '#E5E5EA',
-                color: kanSende ? '#FFFFFF' : '#48484A',
+                color: kanSende ? '#FFFFFF' : '#A1A1A6',
                 font: 'inherit',
                 fontSize: 17,
                 fontWeight: 600,
