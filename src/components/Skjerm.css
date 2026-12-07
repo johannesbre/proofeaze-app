@@ -1,0 +1,42 @@
+.skjerm {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 393px;
+  min-height: min(100svh, 852px);
+  margin: 0 auto;
+  background: var(--bakgrunn, #f2f2f7);
+  color: var(--tekst, #000);
+  font-family: var(--skrift, "Inter", sans-serif);
+  text-align: start;
+}
+
+.skjerm-topp {
+  padding: 0 16px 4px;
+}
+
+.skjerm-topp h1 {
+  margin: 0;
+  font: 700 28px/34px var(--skrift, "Inter", sans-serif);
+  letter-spacing: -0.021em;
+}
+
+.skjerm-topp p {
+  margin: 0;
+  color: var(--tekst-dempet, #6d6d72);
+  font: 400 15px/20px var(--skrift, "Inter", sans-serif);
+  letter-spacing: -0.009em;
+}
+
+.skjerm-innhold {
+  flex: 1;
+  padding: 0 16px;
+  overflow-wrap: anywhere;
+}
+
+.skjerm-knapper {
+  display: grid;
+  gap: 8px;
+  padding: 0 16px max(34px, env(safe-area-inset-bottom));
+}
