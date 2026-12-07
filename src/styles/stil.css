@@ -1,0 +1,46 @@
+/* Fargene og skrifta fra designsystemet i Figma, med samme navn som der.
+   Bruk variablene, for eksempel var(--handling), i stedet for å skrive fargekoden på nytt. */
+:root {
+  /* Farger (Figma: Designsystem) */
+  --handling: #007aff;
+  --handling-lys: #d9ebff;
+  --tekst: #000000;
+  --tekst-dempet: #6d6d72;
+  --tekst-svak: #8e8e93;
+  --bakgrunn: #f2f2f7;
+  --gruppe: #ffffff;
+  --linje: #c6c6c8;
+  --merke: #ff3b30;
+  --venter: #b25000;
+  --bekreftet: #248a3d;
+  --gronn: #34c759;
+  --uenig: #d70015;
+  --bilde-innflytting: #f3f3f1;
+  --bilde-utflytting: #e6edf6;
+
+  /* Brukt på statusmerkene i sprint 1-skjermene */
+  --oransje: #ff9500;
+  --oransje-lys: #fff0db;
+  --gronn-lys: #e3f5e8;
+
+  /* Skrift (Figma: Inter i iOS-størrelser) */
+  --skrift: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --tittel: 700 28px/34px var(--skrift);
+  --overskrift: 600 17px/22px var(--skrift);
+  --tekst-vanlig: 400 15px/20px var(--skrift);
+  --tekst-liten: 400 13px/18px var(--skrift);
+  --knapp: 600 17px/22px var(--skrift);
+
+  font: var(--tekst-vanlig);
+  color: var(--tekst);
+  background: var(--bakgrunn);
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
