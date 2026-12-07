@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./kamera.css";
+import "./Kamera.css";
 
 // Oppgave 1: Ta bilde knappen
 // Levering 2: bildet vises etter at det er tatt
