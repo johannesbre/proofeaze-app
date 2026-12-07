@@ -1,0 +1,37 @@
+/* Fargene og skrifta fra Figma. Bruk variablene, for eksempel var(--bla), i stedet for å skrive fargekoden på nytt. */
+:root {
+  /* Farger */
+  --bla: #0a7aff;
+  --bla-lys: #e6f0ff;
+  --gra: #6b6b73;
+  --linje: #e5e5ea;
+  --oransje: #e67e00;
+  --oransje-lys: #fff3e0;
+  --gronn: #1f9d45;
+  --gronn-lys: #e9f8ee;
+  --tekst: #1d1d1f;
+  --bakgrunn: #f2f2f7;
+  --hvit: #ffffff;
+
+  /* Skrift */
+  --skrift: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  --str-tittel: 28px;
+  --str-overskrift: 17px;
+  --str-tekst: 15px;
+  --str-liten: 13px;
+  --str-knapp: 17px;
+
+  font-family: var(--skrift);
+  font-size: var(--str-tekst);
+  color: var(--tekst);
+  background: var(--bakgrunn);
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
