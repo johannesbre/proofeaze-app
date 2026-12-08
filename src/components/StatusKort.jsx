@@ -21,7 +21,7 @@ const utgavene = {
     nyttBilde: {
         fyll: "var(--oransje)", tekst: "var(--venter)", bakgrunn: "var(--oransje-lys)",
         dato: "var(--tekst)", tattAv: "var(--tekst-dempet)",
-        ikon: 18, tegn: "?", bredde: "0%",
+        ikon: 18, tegn: "?", bredde: "50%",
         merke: {leietaker: "Ikke bekreftet", utleier: "Ikke bekreftet"},
         under: {leietaker: "Venter på nytt bilde fra deg.", utleier: "Venter på nytt bilde fra Alex."},
     },
@@ -92,7 +92,7 @@ const stilen = {
 };
 
 
-export default function StatusKort({status = "venter", rolle = "leietaker", tid}){
+export default function StatusKort({status = "venter", rolle = "leietaker", dato}){
     const utgave = utgavene[status];
     if (!utgave) return null; 
 
@@ -100,7 +100,7 @@ export default function StatusKort({status = "venter", rolle = "leietaker", tid}
         <div style= {stilen.kort}>
             <div style ={stilen.rad}>
                 <div>
-            <p style= {{...stilen.dato, color: utgave.dato }}>{tid}</p>
+            <p style= {{...stilen.dato, color: utgave.dato }}>{dato}</p>
             <p style={{...stilen.liten, color: utgave.tattAv}}>
                  Tatt av Alex Berg (leietaker)
              </p>
