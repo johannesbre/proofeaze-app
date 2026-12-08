@@ -1,30 +1,24 @@
 import { useState } from 'react'
+import Knappbla from '../components/knappbla'
+import Knapp from '../components/knapp'
 import Skjerm from '../components/Skjerm'
 import StatusKort from '../components/StatusKort'
 import Tekstfelt from '../components/Tekstfelt'
 import { useSak } from '../state/sak'
+import { skrivTid } from '../state/tid'
 import '../components/Kamera.css'
-import '../components/knappbla.css'
-import '../components/knapp.css'
 
 // Figma: «4 Utleieren ser bildet og har to valg»
 export default function Innflyttingsbilde({ gaTil }) {
   const { bilde, tid, status, bekreft, beOmNytt } = useSak()
   const [visTekstfelt, setVisTekstfelt] = useState(false)
 
+  // Bruker gruppas funksjon til å formatere tidspunktet.
   let undertekst = 'Fra Alex Berg (leietaker)'
   if (tid) {
-    const dato = tid.toLocaleDateString('nb-NO', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-    })
-    const klokke = tid.toLocaleTimeString('nb-NO', {
-      hour: '2-digit',
-      minute: '2-digit',
-    }).replace(':', '.')
-    undertekst += ', ' + dato + ' kl. ' + klokke
+    undertekst += ', ' + skrivTid(tid)
   }
+
   function bekreftBilde() {
     bekreft()
     gaTil('bildetErBekreftet')
@@ -45,8 +39,8 @@ export default function Innflyttingsbilde({ gaTil }) {
       tittel="Innflyttingsbilde"
       undertekst={undertekst}
       knapper={
-      <>
-           <div style={{ display: 'grid', gap: 4 }}>
+        <>
+          <div style={{ display: 'grid', gap: 4 }}>
             <h2 style={{ margin: 0, font: '600 15px/20px var(--skrift)' }}>
               Viser bildet ovnen slik den var ved innflytting?
             </h2>
@@ -55,13 +49,13 @@ export default function Innflyttingsbilde({ gaTil }) {
               Hvem som har ansvar for en skade, kan dere avklare senere.
             </p>
           </div>
-
-          <button type="button" className="knappbla" onClick={bekreftBilde}>
+      
+          <Knappbla onClick={bekreftBilde}>
             Bekreft bildet
-          </button>
-          <button type="button" className="knapp" onClick={() => setVisTekstfelt(true)}>
+          </Knappbla>
+          <Knapp onClick={() => setVisTekstfelt(true)}>
             Be om nytt bilde
-          </button>
+          </Knapp>
         </>
       }
     >
