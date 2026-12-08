@@ -1,0 +1,50 @@
+.bekreftelser {
+  margin: 0;
+  padding: 0 16px;
+  list-style: none;
+  border-radius: 12px;
+  background: var(--gruppe);
+  font: var(--tekst-liten);
+  letter-spacing: -0.003em;
+}
+
+.bekreftelser li {
+  position: relative;
+  padding: 8px 0 8px 27px;
+}
+
+.bekreftelser li + li {
+  border-top: 1px solid var(--bakgrunn);
+}
+
+.bekreftelser li::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gronn);
+}
+
+.bekreftelser li::after {
+  content: '';
+  position: absolute;
+  top: 13px;
+  left: 7px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg);
+}
+
+.bekreftelser strong {
+  display: block;
+  font-weight: 600;
+}
+
+.bekreftelser span {
+  color: var(--tekst-dempet);
+}

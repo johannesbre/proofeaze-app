@@ -1,15 +1,23 @@
 import { useState } from "react";
 import "./Kamera.css";
 
-// Oppgave 1: Ta bilde knappen
+// Levering 1: Ta bilde knappen
 // Levering 2: bildet vises etter at det er tatt
+// Tirsdag: omBilde(fil) gir bildet videre til skjerm
 
-export default function Kamera() {
+export default function Kamera({ onBilde }) {
   const [bilde, setBilde] = useState(null);
 
   function handleBilde(e) {
     const fil = e.target.files?.[0];
-    if (fil) setBilde(URL.createObjectURL(fil));
+    e.target.value = "";
+    if (!fil) return;
+
+    if (onBilde) {
+      onBilde(fil);
+    } else {
+      setBilde(URL.createObjectURL(fil));
+    }
   }
   return (
     <div className="kamera">
