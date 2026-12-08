@@ -92,13 +92,6 @@ const stilen = {
 };
 
 
-function visTid(tid){
-    if (!tid) return "";
-    const to = (tall) => String(tall).padStart(2, "0");
-    const dag = `${to(tid.getDate())}.${to(tid.getMonth() + 1)}.${tid.getFullYear()}`;
-    return `${dag} kl. ${to(tid.getHours())}.${to(tid.getMinutes())}`;
-}
-
 export default function StatusKort({status = "venter", rolle = "leietaker", tid}){
     const utgave = utgavene[status];
     if (!utgave) return null; 
@@ -107,7 +100,7 @@ export default function StatusKort({status = "venter", rolle = "leietaker", tid}
         <div style= {stilen.kort}>
             <div style ={stilen.rad}>
                 <div>
-            <p style= {{...stilen.dato, color: utgave.dato }}>{visTid(tid)}</p>
+            <p style= {{...stilen.dato, color: utgave.dato }}>{tid}</p>
             <p style={{...stilen.liten, color: utgave.tattAv}}>
                  Tatt av Alex Berg (leietaker)
              </p>
