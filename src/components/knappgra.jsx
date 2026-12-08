@@ -1,10 +1,11 @@
 
+import { Children } from "react";
 import "./knappgra.css";
 
 function Knappgra() {
     return (
         <button className="knappgra">
-            Knapp
+            {Children}
         </button>
     );
 }

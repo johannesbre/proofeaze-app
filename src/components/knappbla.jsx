@@ -4,7 +4,7 @@ import "./knappbla.css";
 function Knappbla() {
     return (
         <button className="knappbla">
-            Knapp
+           {Children}
         </button>
     );
 }
