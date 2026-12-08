@@ -1,12 +1,29 @@
-const farger = {
+const utgavene = {
     venter: {
-        fyll: "var(--oransje)", tekst: "var(--venter)", bakgrunn: "var(--oransje-lys)", ikon: 18,
+        fyll: "var(--oransje)", tekst: "var(--venter)", bakgrunn: "var(--oransje-lys)",
         dato: "var(--tekst)", tattAv: "var(--tekst-dempet)", 
+        ikon: 18, tegn: "?", bredde: "50%",
+        merke: {leietaker: "Venter på utleier", utleier: "Venter på deg"},
+        under: {
+            leietaker: "1 av 2 har bekreftet. Venter på Kari.",
+            utleier: "1 av 2 har bekreftet. Venter på deg.",
+        },
     },
 
     bekreftet: {
-        fyll: "var(--gronn)", tekst: "var(--bekreftet)", bakgrunn: "var(--gronn-lys)", ikon: 16,
+        fyll: "var(--gronn)", tekst: "var(--bekreftet)", bakgrunn: "var(--gronn-lys)",
         dato: "var(--tekst-svak)", tattAv: "var(--tekst-svak)",
+        ikon: 16, tegn: "✓", bredde: "100%",
+        merke: {leietaker: "Bekreftet av begge", utleier: "Bekreftet av begge"},
+        under: {leietaker: "Begge har bekreftet.", utleier: "Begge har bekreftet."},
+    },
+
+    nyttBilde: {
+        fyll: "var(--oransje)", tekst: "var(--venter)", bakgrunn: "var(--oransje-lys)",
+        dato: "var(--tekst)", tattAv: "var(--tekst-dempet)",
+        ikon: 18, tegn: "?", bredde: "50%",
+        merke: {leietaker: "Ikke bekreftet", utleier: "Ikke bekreftet"},
+        under: {leietaker: "Venter på nytt bilde fra deg.", utleier: "Venter på nytt bilde fra Alex."},
     },
 };
 
@@ -74,48 +91,49 @@ const stilen = {
    },
 };
 
-export default function StatusKort({status = "venter"}) {
-    const farge = farger[status];
-    const erBekreftet= status === "bekreftet";
+
+export default function StatusKort({status = "venter", rolle = "leietaker", dato}){
+    const utgave = utgavene[status];
+    if (!utgave) return null; 
 
     return (
         <div style= {stilen.kort}>
             <div style ={stilen.rad}>
                 <div>
-            <p style= {{...stilen.dato, color: farge.dato }}>01.08.2025 kl. 14.32</p>
-            <p style={{...stilen.liten, color: farge.tattAv}}>
+            <p style= {{...stilen.dato, color: utgave.dato }}>{dato}</p>
+            <p style={{...stilen.liten, color: utgave.tattAv}}>
                  Tatt av Alex Berg (leietaker)
              </p>
                 </div>
 
-                <span style={{...stilen.merke, color: farge.tekst, background: farge.bakgrunn}}>
+                <span style={{...stilen.merke, color: utgave.tekst, background: utgave.bakgrunn}}>
                     <span
                     style ={{
                         ...stilen.ikon,
-                        width: farge.ikon,
-                        height: farge.ikon,
-                        background: farge.fyll,
+                        width: utgave.ikon,
+                        height: utgave.ikon,
+                        background: utgave.fyll,
                     }}
                     >
-                        {erBekreftet? "✓" : "?"}
+                        {utgave.tegn}
                         </span>
-                        {erBekreftet ? "Bekreftet av begge" : "Venter på utleier"}
-                        </span>
-                        </div>
-
+                        {utgave.merke[rolle]}
+                      </span>
+                     </div>
+                     
                         <div style= {stilen.spor}>
                             <div 
                             style={{
                                 height: "100%",
-                                width: erBekreftet? "100%" : "50%",
+                                width: utgave.bredde,
                                 borderRadius: 3,
-                                background: farge.fyll,
+                                background: utgave.fyll,
                             }}
                             />
                             </div>
 
                             <p style= {stilen.liten}>
-                            {erBekreftet? "Begge har bekreftet." : "1 av 2 har bekreftet. Venter på Kari."}
+                            {utgave.under[rolle]}
                             </p>
                             </div>
     );
