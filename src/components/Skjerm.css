@@ -31,12 +31,12 @@
 
 .skjerm-innhold {
   flex: 1;
-  padding: 0 16px;
+  padding: 4px 16px 6px;
   overflow-wrap: anywhere;
 }
 
 .skjerm-knapper {
   display: grid;
-  gap: 8px;
+  gap: 6px;
   padding: 0 16px max(34px, env(safe-area-inset-bottom));
 }
