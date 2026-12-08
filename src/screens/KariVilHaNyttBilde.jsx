@@ -43,7 +43,7 @@ export default function KariVilHaNyttBilde({ gaTil }) {
           <figcaption>Slik bør det se ut: hele døra, uten blits</figcaption>
         </figure>
       </div>
-      <StatusKort status="nyttBilde" />
+      <StatusKort status="nyttBilde" dato={skrivTid(forrige?.tid)} />
     </Skjerm>
   );
 }
