@@ -1,30 +1,60 @@
-import { useState } from 'react'
-import TaBilde from './screens/TaBilde'
-import SeOverBildet from './screens/SeOverBildet'
-import BildetErSendt from './screens/BildetErSendt'
-import Innflyttingsbilde from './screens/Innflyttingsbilde'
-import BildetErBekreftet from './screens/BildetErBekreftet'
-import BedtOmNyttBilde from './screens/BedtOmNyttBilde'
-import OvnenVedInnflytting from './screens/OvnenVedInnflytting'
-import KariVilHaNyttBilde from './screens/KariVilHaNyttBilde'
 
-// Skjermkartet: hver skjerm har et navn, og knappene bruker gaTil('navn') for å bytte skjerm.
-const skjermer = {
-  taBilde: TaBilde,
-  seOverBildet: SeOverBildet,
-  bildetErSendt: BildetErSendt,
-  innflyttingsbilde: Innflyttingsbilde,
-  bildetErBekreftet: BildetErBekreftet,
-  bedtOmNyttBilde: BedtOmNyttBilde,
-  ovnenVedInnflytting: OvnenVedInnflytting,
-  kariVilHaNyttBilde: KariVilHaNyttBilde,
-}
 
-// Med ?skjerm=navn i adressen åpner appen rett på den skjermen, for eksempel ?skjerm=bildetErSendt.
-const start = new URLSearchParams(window.location.search).get('skjerm')
+import { useState } from "react";
+
+import Skjerm from "./components/Skjerm";
+import StatusKort from "./components/StatusKort";
+import Kamera from "./components/Kamera";
+import Knappbla from "./components/knappbla";
+
+import "./App.css";
 
 export default function App() {
-  const [skjerm, setSkjerm] = useState(skjermer[start] ? start : 'taBilde')
-  const Skjerm = skjermer[skjerm]
-  return <Skjerm gaTil={setSkjerm} />
-}
+
+    const [status, setStatus] = useState("venter");
+
+    function handleTilbake() {
+        console.log("Går tilbake til saken");
+    }
+
+    function handleBekreft() {
+        setStatus("bekreftet");
+    }
+
+    return (
+        <Skjerm
+            tittel="Bildet er sendt"
+
+            undertekst="Til Kari Nilsen (utleier), 01.08.2025 kl. 14.32"
+
+            topplinje={{
+                navn: "Alex Berg",
+
+                rolle: "leietaker",
+                tilbakeTekst: "Saken",
+                onTilbake: handleTilbake
+            }}
+
+            knapper={
+                <Knappbla onClick={handleBekreft}>
+                    Gå videre som Kari (utleier)
+                </Knappbla>
+            }
+        >
+            <div className="innhold">
+
+                <Kamera />
+
+                <StatusKort status={status} />
+
+                <p className="status-tekst">
+                    {status === "bekreftet"
+                        ? "Bildet er nå bekreftet av begge."
+                        : "Du får beskjed når Kari har svart. Til da står bildet som «Venter på utleier»."
+                    }
+                </p>
+
+            </div>
+
+        </Skjerm>
+    );}
