@@ -1,9 +1,36 @@
-// Figma: «1 Leietakeren tar bildet av ovnen»
+import Skjerm from "../components/Skjerm";
+import Kamera from "../components/Kamera";
+import { useSak } from "../state/sak";
+import "./TaBilde.css";
+
 export default function TaBilde({ gaTil }) {
+  const { taBilde } = useSak();
+
+  //Bildet blir ført over til Se over bildet skjermen
+  function handleBilde(fil) {
+    taBilde(fil);
+    gaTil("seOverBildet");
+  }
+
   return (
-    <main>
-      <h1>Ta bilde av ovnen</h1>
-      <button onClick={() => gaTil('seOverBildet')}>Ta bilde</button>
-    </main>
-  )
+    <Skjerm
+      topplinje={{
+        navn: "Alex Berg",
+        rolle: "leietaker",
+        tilbakeTekst: "Saken",
+      }}
+      tittel="Ta bilde av ovnen"
+      undertekst="Innflytting 01.08.2025"
+      knapper={<Kamera onBilde={handleBilde} />}
+    >
+      <div className="bildeplass">
+        <p className="bildeplass-hjelp">Få med hele ovnsdøra i bildet</p>
+        <div className="bildeplass-flate" />
+      </div>
+      <p className="tabilde-tekst">
+        Bildet blir lagret med navnet ditt og tidspunktet. Utleieren din, Kari
+        Nilsen, får det og kan bekrefte det.
+      </p>
+    </Skjerm>
+  );
 }
