@@ -1,12 +1,12 @@
 const farger = {
     venter: {
-        fyll: "#FF9500", tekst: "#B25000", bakgrunn: "#FFF0DB", ikon: 18,
-        dato: "#000000", tattAv: "var(--tekst-dempet)", 
+        fyll: "var(--oransje)", tekst: "var(--venter)", bakgrunn: "var(--oransje-lys)", ikon: 18,
+        dato: "var(--tekst)", tattAv: "var(--tekst-dempet)", 
     },
 
     bekreftet: {
-        fyll: "#34C759", tekst: "#248A3D", bakgrunn: "#E3F5E8", ikon: 16,
-        dato: "#8E8E93", tattAv: "#8E8E93"
+        fyll: "var(--gronn)", tekst: "var(--bekreftet)", bakgrunn: "var(--gronn-lys)", ikon: 16,
+        dato: "var(--tekst-svak)", tattAv: "var(--tekst-svak)",
     },
 };
 
@@ -15,14 +15,14 @@ const stilen = {
     kort: {
         background: "var(--gruppe)",
         padding: "9px 16px 14px",
-        fontFamily: "Inter, sans-serif",
+        fontFamily: "var(--skrift)",
         borderRadius: 12,
         textAlign: "left",
     },
 
     rad: {
         display: "flex",
-        justifyContent: "Space-between",
+        justifyContent: "space-between",
         alignItems: "center",
     },
 
@@ -32,7 +32,7 @@ const stilen = {
         lineHeight: "18px",
         letterSpacing: "-0.003em",
         margin: 0,
-        color: "#000",
+        color: "var(--tekst)",
     },
 
    liten: {
