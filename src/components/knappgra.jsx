@@ -1,11 +1,14 @@
 
-import { Children } from "react";
 import "./knappgra.css";
 
-function Knappgra() {
+function Knappgra({ children, onClick }) {
     return (
-        <button className="knappgra">
-            {Children}
+        <button 
+            className="knappgra" 
+            onClick={onClick}
+            type="button"
+        >
+            {children}
         </button>
     );
 }
