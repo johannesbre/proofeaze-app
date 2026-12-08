@@ -1,8 +1,8 @@
 import Bekreftelser from '../components/Bekreftelser'
+import Knappbla from '../components/knappbla'
 import Skjerm from '../components/Skjerm'
 import StatusKort from '../components/StatusKort'
 import useBekreftetSak from '../state/useBekreftetSak'
-import '../components/knappbla.css'
 import './BekreftetSak.css'
 
 export default function BildetErBekreftet({ gaTil }) {
@@ -14,9 +14,9 @@ export default function BildetErBekreftet({ gaTil }) {
       tittel="Bildet er bekreftet"
       undertekst={svarTid && `Av deg ${svarTid}`}
       knapper={
-        <button type="button" className="knappbla" onClick={() => gaTil('ovnenVedInnflytting')}>
+        <Knappbla onClick={() => gaTil('ovnenVedInnflytting')}>
           Gå videre som Alex (leietaker)
-        </button>
+        </Knappbla>
       }
     >
       <div className="bekreftet-sak">

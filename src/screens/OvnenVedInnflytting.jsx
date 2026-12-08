@@ -1,8 +1,8 @@
 import Bekreftelser from '../components/Bekreftelser'
+import Knappbla from '../components/knappbla'
 import Skjerm from '../components/Skjerm'
 import StatusKort from '../components/StatusKort'
 import useBekreftetSak from '../state/useBekreftetSak'
-import '../components/knappbla.css'
 import './BekreftetSak.css'
 
 export default function OvnenVedInnflytting() {
@@ -13,7 +13,7 @@ export default function OvnenVedInnflytting() {
       topplinje={{ tilbakeTekst: 'Saken', navn: 'Alex Berg', rolle: 'leietaker' }}
       tittel="Ovnen ved innflytting"
       undertekst="Saken din med Kari Nilsen (utleier)"
-      knapper={<button type="button" className="knappbla">Ferdig</button>}
+      knapper={<Knappbla>Ferdig</Knappbla>}
     >
       <div className="bekreftet-sak">
         {bilde && <img src={bilde} alt="Ovnen ved innflytting" />}
