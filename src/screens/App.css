@@ -1,0 +1,14 @@
+
+.innhold {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.status-tekst {
+    margin: 0;
+    color: #6D6D72;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+}
