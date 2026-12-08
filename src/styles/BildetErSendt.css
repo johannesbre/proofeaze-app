@@ -1,0 +1,171 @@
+.sendt-skjerm {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 393px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: 0 16px max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  background: var(--bakgrunn, #f2f2f7);
+  color: var(--tekst, #000);
+  font-family: var(--skrift, Inter, system-ui, sans-serif);
+}
+
+.sendt-skjerm .sendt-topplinje {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.sendt-topplinje button {
+  min-height: 44px;
+  margin-inline-start: -6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--handling, #007aff);
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.sendt-rolle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef0f3;
+  color: var(--tekst-dempet, #6d6d72);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.sendt-rolle::before {
+  content: "";
+  flex: 0 0 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gronn, #34c759);
+}
+
+.sendt-skjerm > h1 {
+  margin: 0;
+  font: var(--tittel, 700 28px/34px system-ui, sans-serif);
+  letter-spacing: -0.02em;
+}
+
+.sendt-undertittel {
+  margin: 0;
+  color: var(--tekst-dempet, #6d6d72);
+  font: var(--tekst-vanlig, 400 15px/20px system-ui, sans-serif);
+}
+
+.sendt-bilde {
+  display: grid;
+  place-items: center;
+  margin: 20px 0 14px;
+}
+
+.sendt-bilde img {
+  display: block;
+  width: min(100%, 300px);
+  aspect-ratio: 6 / 5;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.sendt-statuskort {
+  display: grid;
+  gap: 4px;
+  padding: 10px 16px 12px;
+  border-radius: 12px;
+  background: var(--gruppe, #fff);
+}
+
+.sendt-statusrad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.sendt-statusrad strong {
+  display: block;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.sendt-statusrad p,
+.sendt-statusinfo,
+.sendt-beskjed {
+  margin: 0;
+  color: var(--tekst-dempet, #6d6d72);
+  font: var(--tekst-liten, 400 13px/18px system-ui, sans-serif);
+}
+
+.sendt-statusmerke {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--oransje-lys, #fff0db);
+  color: var(--venter, #b25000);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.sendt-statusikon {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--oransje, #ff9500);
+  color: #fff;
+  font-size: 12px;
+}
+
+.sendt-fremdrift {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dedee3;
+}
+
+.sendt-fremdrift-fyll {
+  width: 50%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--oransje, #ff9500);
+}
+
+.sendt-beskjed {
+  margin: 8px 0 24px;
+}
+
+.sendt-videreknapp {
+  width: 100%;
+  min-height: 50px;
+  margin-top: auto;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--handling, #007aff);
+  color: #fff;
+  font: var(--knapp, 600 17px/22px system-ui, sans-serif);
+  cursor: pointer;
+}
+
+.sendt-skjerm button:focus-visible {
+  outline: 2px solid var(--tekst, #000);
+  outline-offset: 3px;
+}

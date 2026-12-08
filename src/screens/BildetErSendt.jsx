@@ -1,174 +1,64 @@
+import ovnEksempel from '../assets/ovn-ved-innflytting.png'
+import { useSak } from '../state/sak'
+import { skrivTid } from '../state/tid'
+import '../styles/BildetErSendt.css'
 
-
-import { useState } from "react";
-
-import Skjerm from "../components/Skjerm";
-import StatusKort from "../components/StatusKort";
-import Knappbla from "../components/knappbla";
-import { useSak } from "../state/sak";
-
-import "./App.css";
-
+// Figma: «3 Bildet er sendt til utleieren»
 export default function BildetErSendt({ gaTil }) {
-    const sak = useSak();
+  const sak = useSak()
+  const tidspunkt = skrivTid(sak.tid)
+  const undertekst = tidspunkt
+    ? `Til Kari Nilsen (utleier), ${tidspunkt}`
+    : 'Til Kari Nilsen (utleier)'
 
-    const [visBilde, setVisBilde] = useState(false);
-    const [visInformasjon, setVisInformasjon] = useState(false);
-    const [bekreftet, setBekreftet] = useState(false);
+  return (
+    <main className="sendt-skjerm">
+      <header className="sendt-topplinje">
+        <button type="button" onClick={() => gaTil('taBilde')}>
+          <span aria-hidden="true">❮</span> Saken
+        </button>
+        <span className="sendt-rolle">Alex Berg (leietaker)</span>
+      </header>
 
-    function handleTilbake() {
-        gaTil(0);
-    }
+      <h1>Bildet er sendt</h1>
+      <p className="sendt-undertittel">{undertekst}</p>
 
-    function handleBekreft() {
-        setBekreftet(true);
+      <div className="sendt-bilde">
+        <img
+          src={sak.bilde || ovnEksempel}
+          alt={sak.bilde ? 'Bildet av ovnen som er sendt til Kari' : 'Eksempelbilde av ovnen'}
+        />
+      </div>
 
-        // Gå videre til skjermen for bekreftet sak
-        gaTil(5);
-    }
+      <div className="sendt-statuskort">
+        <div className="sendt-statusrad">
+          <div>
+            {tidspunkt && <strong>{tidspunkt}</strong>}
+            <p>Tatt av Alex Berg (leietaker)</p>
+          </div>
+          <div className="sendt-statusmerke">
+            <span className="sendt-statusikon" aria-hidden="true">?</span>
+            Venter på utleier
+          </div>
+        </div>
 
-    return (
-        <Skjerm
-            tittel={bekreftet ? "Bildet er bekreftet" : "Bildet er sendt"}
+        <div className="sendt-fremdrift" aria-hidden="true">
+          <div className="sendt-fremdrift-fyll" />
+        </div>
+        <p className="sendt-statusinfo">1 av 2 har bekreftet. Venter på Kari.</p>
+      </div>
 
-            undertekst={
-                bekreftet
-                    ? "Kari Nilsen har godkjent bildet."
-                    : "Til Kari Nilsen (utleier), 01.08.2025 kl. 14.32"
-            }
+      <p className="sendt-beskjed">
+        Du får beskjed når Kari har svart. Til da står bildet som «Venter på utleier».
+      </p>
 
-            topplinje={{
-                navn: "Alex Berg",
-                rolle: "leietaker",
-                tilbakeTekst: "Saken",
-                onTilbake: handleTilbake
-            }}
-
-            knapper={
-                <Knappbla
-                    onClick={handleBekreft}
-                >
-                    Gå videre som Kari (utleier)
-                </Knappbla>
-            }
-        >
-            <div className="innhold">
-
-                {/* BILDET SOM ER SENDT */}
-
-                {sak.bilde ? (
-                    <div className="sendt-bilde-container">
-
-                        <img
-                            src={sak.bilde}
-                            alt="Bildet som er sendt til Kari"
-                            onClick={() => setVisBilde(true)}
-                            style={{
-                                width: "100%",
-                                maxWidth: "400px",
-                                borderRadius: "12px",
-                                objectFit: "contain",
-                                cursor: "pointer"
-                            }}
-                        />
-
-                        <button
-                            className="bilde-knapp"
-                            onClick={() => setVisBilde(true)}
-                        >
-                            Se bildet større
-                        </button>
-
-                    </div>
-                ) : (
-                    <p>Fant ikke bildet.</p>
-                )}
-
-                {/* STATUS */}
-
-                <StatusKort
-                    status={bekreftet ? "bekreftet" : "venter"}
-                />
-
-                <p className="status-tekst">
-                    {bekreftet
-                        ? "Kari har bekreftet bildet. Dokumentasjonen er godkjent."
-                        : "Du får beskjed når Kari har svart. Til da står bildet som «Venter på utleier»."
-                    }
-                </p>
-
-                {/* SAKSINFORMASJON */}
-
-                <button
-                    className="info-knapp"
-                    onClick={() =>
-                        setVisInformasjon(!visInformasjon)
-                    }
-                >
-                    {visInformasjon
-                        ? "Skjul saksinformasjon"
-                        : "Vis saksinformasjon"}
-                </button>
-
-                {visInformasjon && (
-                    <div className="saksinformasjon">
-
-                        <h3>Saksinformasjon</h3>
-
-                        <p>
-                            <strong>Leietaker:</strong> Alex Berg
-                        </p>
-
-                        <p>
-                            <strong>Utleier:</strong> Kari Nilsen
-                        </p>
-
-                        <p>
-                            <strong>Sendt:</strong> 01.08.2025 kl. 14.32
-                        </p>
-
-                        <p>
-                            <strong>Status:</strong>{" "}
-                            {bekreftet ? "Bekreftet" : "Venter på utleier"}
-                        </p>
-
-                    </div>
-                )}
-
-            </div>
-
-            {/* STOR BILDEVISNING */}
-
-            {visBilde && sak.bilde && (
-                <div
-                    className="bilde-modal"
-                    onClick={() => setVisBilde(false)}
-                >
-                    <div
-                        className="bilde-modal-innhold"
-                        onClick={(e) => e.stopPropagation()}
-                    >
-
-                        <button
-                            className="lukk-bilde"
-                            onClick={() => setVisBilde(false)}
-                        >
-                            ✕
-                        </button>
-
-                        <img
-                            src={sak.bilde}
-                            alt="Stort bilde av dokumentasjonen"
-                        />
-
-                        <p>
-                            Bildet som ble sendt til Kari Nilsen
-                        </p>
-
-                    </div>
-                </div>
-            )}
-
-        </Skjerm>
-    );
+      <button
+        type="button"
+        className="sendt-videreknapp"
+        onClick={() => gaTil('innflyttingsbilde')}
+      >
+        Gå videre som Kari (utleier)
+      </button>
+    </main>
+  )
 }
