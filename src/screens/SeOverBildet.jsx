@@ -1,17 +1,17 @@
 // Figma: «2 Leietakeren ser bildet før det sendes»
-
 import Skjerm from "../components/Skjerm";
+import Knappbla from "../components/knappbla";
+import Knapp from "../components/knapp";
 import { useSak } from "../state/sak";
-import "../components/knapp.css";
-import "../components/knappbla.css";
+import { skrivTid } from "../state/tid";
 import "./SeOverBildet.css";
 
 export default function SeOverBildet({ gaTil }) {
-  const { bilde, sendBilde } = useSak();
+  const { bilde, tid, sendBilde } = useSak();
 
-  function handleSend() {
+  function handleSendt() {
     sendBilde();
-    gaTil("bildetErSent");
+    gaTil("bildetErSendt");
   }
 
   return (
@@ -22,19 +22,11 @@ export default function SeOverBildet({ gaTil }) {
         tilbakeTekst: "Kamera",
       }}
       tittel="Se over bildet"
-      undertekst="Ikke sendt ennå, tatt 01.08.2025 kl. 14.32"
+      undertekst={tid ? `Ikke sendt ennå, tatt ${skrivTid(tid)}` : "Ikke sendt ennå"}
       knapper={
         <>
-          <button type="button" className="knappbla" onClick={handleSend}>
-            Bekreft og send til utleier
-          </button>
-          <button
-            type="button"
-            className="knapp"
-            onClick={() => gaTil("taBilde")}
-          >
-            Ta nytt bilde
-          </button>
+          <Knappbla onClick={handleSendt}>Bekreft og send til utleier</Knappbla>
+          <Knapp onClick={() => gaTil("taBilde")}>Ta nytt bilde</Knapp>
         </>
       }
     >
