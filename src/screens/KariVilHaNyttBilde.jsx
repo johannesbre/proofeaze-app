@@ -1,7 +1,7 @@
 // Figma: «8 Leietakeren ser at utleieren vil ha nytt bilde»
 import Skjerm from "../components/Skjerm";
 import BeskjedKort from "../components/BeskjedKort";
-//import StatusKort from "../components/StatusKort";
+import StatusKort from "../components/StatusKort";
 import Knappbla from "../components/knappbla";
 import { useSak } from "../state/sak";
 import { skrivTid } from "../state/tid";
@@ -43,7 +43,7 @@ export default function KariVilHaNyttBilde({ gaTil }) {
           <figcaption>Slik bør det se ut: hele døra, uten blits</figcaption>
         </figure>
       </div>
-      {/* <StatusKort status="nyttBilde" /> */}
+      <StatusKort status="nyttBilde" />
     </Skjerm>
   );
 }
