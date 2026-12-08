@@ -1,0 +1,26 @@
+.nytt-bilder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.nytt-bilde {
+  margin: 0;
+}
+
+.nytt-bilde img,
+.nytt-bilde-tom {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #f3f3f1;
+}
+
+.nytt-bilde figcaption {
+  color: #6d6d72;
+  font-size: 13px;
+  margin-top: 6px;
+}
