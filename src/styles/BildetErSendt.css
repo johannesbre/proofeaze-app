@@ -1,0 +1,14 @@
+.sendt-bilde {
+  display: block;
+  width: min(100%, 300px);
+  aspect-ratio: 6 / 5;
+  margin: 16px auto 14px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.sendt-beskjed {
+  margin: 8px 0 24px;
+  color: var(--tekst-dempet);
+  font: var(--tekst-liten);
+}
