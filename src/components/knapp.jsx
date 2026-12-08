@@ -1,10 +1,14 @@
 
 import "./knapp.css";
 
-function Knapp() {
+function Knapp({ children, onClick }) {
     return (
-        <button className="knapp">
-            Knapp
+        <button 
+            className="knapp" 
+            onClick={onClick}
+            type="button"
+        >
+            {children}
         </button>
     );
 }
