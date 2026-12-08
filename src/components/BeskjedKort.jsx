@@ -1,4 +1,4 @@
-export default function BeskjedKort({ tekst }) {
+export default function BeskjedKort({ tekst, overskrift}) {
     return (
         <div
             style={{
@@ -11,13 +11,13 @@ export default function BeskjedKort({ tekst }) {
                 backgroundColor: '#FFFFFF',
                 textAlign: 'left',
                 color: '#000000',
-                fontSize: 14,
+                fontSize: 13,
                 lineHeight: 1.3,
                 overflowWrap: 'anywhere',
             }}
         >
             <div style={{ color: '#6D6D72', fontSize: 12 }}>
-                Beskjed fra Kari Nilsen (utleier)
+                {overskrift}
             </div>
             <div>{tekst}</div>
         </div>
