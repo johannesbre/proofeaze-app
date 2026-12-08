@@ -1,12 +1,6 @@
 import { useSak } from './sak'
+import { skrivTid } from './tid'
 import eksempelbilde from '../assets/ovn-ved-innflytting.png'
-
-function visTid(tidspunkt) {
-  if (!tidspunkt) return ''
-  const dato = tidspunkt.toLocaleDateString('nb-NO', { day: '2-digit', month: '2-digit', year: 'numeric' })
-  const tid = tidspunkt.toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-  return `${dato} kl. ${tid.replace(':', '.')}`
-}
 
 export default function useBekreftetSak() {
   const { bilde, tid, svarTid, status } = useSak()
@@ -20,5 +14,5 @@ export default function useBekreftetSak() {
     }
   }
 
-  return { bilde, tid: visTid(tid), svarTid: visTid(svarTid), status }
+  return { bilde, tid: skrivTid(tid), svarTid: skrivTid(svarTid), status }
 }
