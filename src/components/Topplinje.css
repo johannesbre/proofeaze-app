@@ -24,9 +24,10 @@
   cursor: pointer;
 }
 
-.topplinje-sted {
-  color: var(--tekst-dempet);
-  font-size: 17px;
+.topplinje-tilbake:disabled {
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+  cursor: default;
 }
 
 .topplinje-tilbake:focus-visible {
