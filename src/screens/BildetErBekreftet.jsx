@@ -5,12 +5,12 @@ import StatusKort from '../components/StatusKort'
 import useBekreftetSak from '../state/useBekreftetSak'
 import './BekreftetSak.css'
 
-export default function BildetErBekreftet({ gaTil }) {
+export default function BildetErBekreftet({ gaTil, gaTilbake }) {
   const { bilde, tid, svarTid, status } = useBekreftetSak()
 
   return (
     <Skjerm
-      topplinje={{ tilbakeTekst: 'Saker', navn: 'Kari Nilsen', rolle: 'utleier' }}
+      topplinje={{ tilbakeTekst: 'Saker', navn: 'Kari Nilsen', rolle: 'utleier', onTilbake: gaTilbake }}
       tittel="Bildet er bekreftet"
       undertekst={svarTid && `Av deg ${svarTid}`}
       knapper={

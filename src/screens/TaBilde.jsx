@@ -3,7 +3,7 @@ import Kamera from "../components/Kamera";
 import { useSak } from "../state/sak";
 import "./TaBilde.css";
 
-export default function TaBilde({ gaTil }) {
+export default function TaBilde({ gaTil, gaTilbake }) {
   const { taBilde, status } = useSak();
 
   const nyttBilde = status === "nyttBilde";
@@ -20,6 +20,7 @@ export default function TaBilde({ gaTil }) {
         navn: "Alex Berg",
         rolle: "leietaker",
         tilbakeTekst: "Saken",
+        onTilbake: gaTilbake,
       }}
       tittel={nyttBilde ? "Ta nytt bilde av ovnen" : "Ta bilde av ovnen"}
       undertekst="Innflytting 01.08.2025"

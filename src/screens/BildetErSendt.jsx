@@ -7,7 +7,7 @@ import { skrivTid } from '../state/tid'
 import '../styles/BildetErSendt.css'
 
 // Figma: «3 Bildet er sendt til utleieren»
-export default function BildetErSendt({ gaTil }) {
+export default function BildetErSendt({ gaTil, gaTilbake }) {
   const sak = useSak()
   const tidspunkt = skrivTid(sak.tid)
   const undertekst = tidspunkt
@@ -16,7 +16,7 @@ export default function BildetErSendt({ gaTil }) {
 
   return (
     <Skjerm
-      topplinje={{ onTilbake: () => gaTil('taBilde') }}
+      topplinje={{ onTilbake: gaTilbake }}
       tittel="Bildet er sendt"
       undertekst={undertekst}
       knapper={

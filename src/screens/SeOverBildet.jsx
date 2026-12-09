@@ -6,7 +6,7 @@ import { useSak } from "../state/sak";
 import { skrivTid } from "../state/tid";
 import "./SeOverBildet.css";
 
-export default function SeOverBildet({ gaTil }) {
+export default function SeOverBildet({ gaTil, gaTilbake }) {
   const { bilde, tid, sendBilde } = useSak();
 
   function handleSendt() {
@@ -20,6 +20,7 @@ export default function SeOverBildet({ gaTil }) {
         navn: "Alex Berg",
         rolle: "leietaker",
         tilbakeTekst: "Kamera",
+        onTilbake: gaTilbake,
       }}
       tittel="Se over bildet"
       undertekst={tid ? `Ikke sendt ennå, tatt ${skrivTid(tid)}` : "Ikke sendt ennå"}
