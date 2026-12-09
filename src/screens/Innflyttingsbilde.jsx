@@ -69,7 +69,11 @@ export default function Innflyttingsbilde({ gaTil }) {
           />
         )}
 
-        <StatusKort status={status === 'bekreftet' ? 'bekreftet' : 'venter'} />
+        <StatusKort 
+        status={status === 'bekreftet' ? 'bekreftet' : 'venter'} 
+        rolle="utleier"
+        dato={skrivTid(tid)}
+        />
 
         {visTekstfelt && <Tekstfelt onSend={beOmNyttBilde} />}
       </div>
