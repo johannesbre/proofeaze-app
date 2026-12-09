@@ -24,3 +24,11 @@
   font-size: 13px;
   margin-top: 6px;
 }
+
+
+.nytt-bilde img.nytt-bilde-eksempel {
+  object-fit: contain;
+  background: #ffffff;
+  padding: 8px;
+  box-sizing: border-box;
+}
