@@ -9,7 +9,7 @@ import "./KariVilHaNyttBilde.css";
 
 import eksempelOvn from "../assets/eksempel-ovn.png";
 
-export default function KariVilHaNyttBilde({ gaTil }) {
+export default function KariVilHaNyttBilde({ gaTil, gaTilbake }) {
   const { beskjed, svarTid, forrige } = useSak();
 
   return (
@@ -18,6 +18,7 @@ export default function KariVilHaNyttBilde({ gaTil }) {
         navn: "Alex Berg",
         rolle: "leietaker",
         tilbakeTekst: "Saken",
+        onTilbake: gaTilbake,
       }}
       tittel="Kari vil ha et nytt bilde"
       undertekst={svarTid ? `Beskjed ${skrivTid(svarTid)}` : "Beskjed"}

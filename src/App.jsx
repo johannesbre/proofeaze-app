@@ -23,8 +23,34 @@ const skjermer = {
 // Med ?skjerm=navn i adressen åpner appen rett på den skjermen, for eksempel ?skjerm=bildetErSendt.
 const start = new URLSearchParams(window.location.search).get('skjerm')
 
+const tilbakeVedDirektelenke = {
+  seOverBildet: 'taBilde',
+  bildetErSendt: 'taBilde',
+  innflyttingsbilde: 'bildetErSendt',
+  bildetErBekreftet: 'innflyttingsbilde',
+  bedtOmNyttBilde: 'innflyttingsbilde',
+  ovnenVedInnflytting: 'bildetErBekreftet',
+  kariVilHaNyttBilde: 'bedtOmNyttBilde',
+}
+
 export default function App() {
-  const [skjerm, setSkjerm] = useState(skjermer[start] ? start : 'taBilde')
+  const [historikk, setHistorikk] = useState(() => [Object.hasOwn(skjermer, start) ? start : 'taBilde'])
+  const skjerm = historikk.at(-1)
+  const forrige = historikk.at(-2) ?? tilbakeVedDirektelenke[skjerm]
   const Skjerm = skjermer[skjerm]
-  return <Skjerm gaTil={setSkjerm} />
+
+  function gaTil(neste) {
+    setHistorikk(sti => {
+      if (neste === 'bildetErSendt' && sti.at(-1) === 'seOverBildet') {
+        return [...sti.slice(0, -1), neste]
+      }
+      return [...sti, neste]
+    })
+  }
+
+  function gaTilbake() {
+    setHistorikk(historikk.length > 1 ? historikk.slice(0, -1) : [forrige])
+  }
+
+  return <Skjerm gaTil={gaTil} gaTilbake={forrige ? gaTilbake : undefined} />
 }

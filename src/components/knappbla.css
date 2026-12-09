@@ -11,3 +11,9 @@
     font-family: inter, sans-serif;
     cursor: pointer;
 }
+a.knappbla {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}

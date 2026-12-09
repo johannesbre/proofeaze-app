@@ -7,7 +7,7 @@ import { skrivTid } from '../state/tid'
 import '../components/Kamera.css'
 
 // Figma: «6 Utleieren har bedt om nytt bilde»
-export default function BedtOmNyttBilde({ gaTil }) {
+export default function BedtOmNyttBilde({ gaTil, gaTilbake }) {
   const { forrige, svarTid, status, beskjed } = useSak()
   const bilde = forrige?.bilde
 
@@ -22,6 +22,7 @@ export default function BedtOmNyttBilde({ gaTil }) {
         navn: 'Kari Nilsen',
         rolle: 'utleier',
         tilbakeTekst: 'Saker',
+        onTilbake: gaTilbake,
       }}
       tittel="Du har bedt om nytt bilde"
       undertekst={undertekst}

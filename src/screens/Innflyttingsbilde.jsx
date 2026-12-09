@@ -9,7 +9,7 @@ import { skrivTid } from '../state/tid'
 import '../components/Kamera.css'
 
 // Figma: «4 Utleieren ser bildet og har to valg»
-export default function Innflyttingsbilde({ gaTil }) {
+export default function Innflyttingsbilde({ gaTil, gaTilbake }) {
   const { bilde, tid, status, bekreft, beOmNytt } = useSak()
   const [visTekstfelt, setVisTekstfelt] = useState(false)
 
@@ -35,6 +35,7 @@ export default function Innflyttingsbilde({ gaTil }) {
         navn: 'Kari Nilsen',
         rolle: 'utleier',
         tilbakeTekst: 'Saker',
+        onTilbake: visTekstfelt ? () => setVisTekstfelt(false) : gaTilbake,
       }}
       tittel="Innflyttingsbilde"
       undertekst={undertekst}

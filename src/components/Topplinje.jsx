@@ -8,7 +8,7 @@ export default function Topplinje({
 }) {
   return (
     <header className="topplinje">
-      <button type="button" className="topplinje-tilbake" onClick={onTilbake}>
+      <button type="button" className="topplinje-tilbake" onClick={onTilbake} disabled={!onTilbake}>
         <svg aria-hidden="true" width="14" height="22" viewBox="0 0 14 22" fill="none">
           <path d="M10.5 2.5 2.5 11l8 8.5" stroke="currentColor" strokeWidth="2.75" strokeLinecap="round" strokeLinejoin="round" />
         </svg>

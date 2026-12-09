@@ -5,15 +5,17 @@ import StatusKort from '../components/StatusKort'
 import useBekreftetSak from '../state/useBekreftetSak'
 import './BekreftetSak.css'
 
-export default function OvnenVedInnflytting() {
+const svarskjema = 'https://docs.google.com/forms/d/e/1FAIpQLSfhYDise_i8UhM13GGYTp_dt4DEVrk5zSI8refvlxhKorv7_w/viewform?usp=dialog'
+
+export default function OvnenVedInnflytting({ gaTilbake }) {
   const { bilde, tid, svarTid, status } = useBekreftetSak()
 
   return (
     <Skjerm
-      topplinje={{ tilbakeTekst: 'Saken', navn: 'Alex Berg', rolle: 'leietaker' }}
+      topplinje={{ tilbakeTekst: 'Saken', navn: 'Alex Berg', rolle: 'leietaker', onTilbake: gaTilbake }}
       tittel="Ovnen ved innflytting"
       undertekst="Saken din med Kari Nilsen (utleier)"
-      knapper={<Knappbla>Ferdig</Knappbla>}
+      knapper={<Knappbla href={svarskjema} target="_blank">Ferdig</Knappbla>}
     >
       <div className="bekreftet-sak">
         {bilde && <img src={bilde} alt="Ovnen ved innflytting" />}
