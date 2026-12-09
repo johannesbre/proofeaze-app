@@ -7,6 +7,8 @@ import { useSak } from "../state/sak";
 import { skrivTid } from "../state/tid";
 import "./KariVilHaNyttBilde.css";
 
+import eksempelOvn from "../assets/eksempel-ovn.png";
+
 export default function KariVilHaNyttBilde({ gaTil }) {
   const { beskjed, svarTid, forrige } = useSak();
 
@@ -39,7 +41,11 @@ export default function KariVilHaNyttBilde({ gaTil }) {
         </figure>
 
         <figure className="nytt-bilde">
-          <div className="nytt-bilde-tom" />
+          <img
+            src={eksempelOvn}
+            alt="Eksempel: hele ovnsdøra, uten blits"
+            className="nytt-bilde-eksempel"
+          />
           <figcaption>Slik bør det se ut: hele døra, uten blits</figcaption>
         </figure>
       </div>
