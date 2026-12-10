@@ -14,7 +14,7 @@ Slik ser du alle åtte skjermene: ta bilde og send, be om nytt bilde som Kari og
 
 ## Kjør appen selv
 
-Du trenger Node.js 20.19 eller nyere (vi bruker 24) og npm, som følger med Node.
+Du trenger Node.js 20.19 eller nyere i 20-serien, eller 22.12 eller nyere (vi bruker 24). Node 21 og 22.0 til 22.11 virker ikke, fordi Vite krever disse versjonene. Sjekk med `node -v`. npm følger med Node.
 
 ```sh
 git clone https://github.com/johannesbre/proofeaze-app.git
