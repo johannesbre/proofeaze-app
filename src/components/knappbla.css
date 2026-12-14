@@ -17,3 +17,8 @@ a.knappbla {
     justify-content: center;
     text-decoration: none;
 }
+.knappbla:disabled {
+    background-color: var(--linje);
+    color: var(--tekst-svak);
+    cursor: default;
+}
