@@ -8,6 +8,7 @@ import BedtOmNyttBilde from "./screens/BedtOmNyttBilde";
 import OvnenVedInnflytting from "./screens/OvnenVedInnflytting";
 import KariVilHaNyttBilde from "./screens/KariVilHaNyttBilde";
 import Rapportutkastet from "./screens/Rapportutkastet";
+import Sammenligningen from './screens/Sammenligningen'
 
 // Skjermkartet: hver skjerm har et navn, og knappene bruker gaTil('navn') for å bytte skjerm.
 const skjermer = {
@@ -20,6 +21,7 @@ const skjermer = {
   ovnenVedInnflytting: OvnenVedInnflytting,
   kariVilHaNyttBilde: KariVilHaNyttBilde,
   rapportutkastet: Rapportutkastet,
+  sammenligningen: Sammenligningen,
 };
 
 // Med ?skjerm=navn i adressen åpner appen rett på den skjermen, for eksempel ?skjerm=bildetErSendt.
@@ -33,7 +35,8 @@ const tilbakeVedDirektelenke = {
   bedtOmNyttBilde: "innflyttingsbilde",
   ovnenVedInnflytting: "bildetErBekreftet",
   kariVilHaNyttBilde: "bedtOmNyttBilde",
-  rapportutkastet: "ovnenVedInnflytting",
+  rapportutkastet: 'sammenligningen',
+  sammenligningen: 'ovnenVedInnflytting',
 };
 
 export default function App() {
