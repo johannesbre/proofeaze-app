@@ -78,7 +78,7 @@ export default function Rapportutkastet({ gaTilbake }) {
             <p className="rapport-dato">{tid}</p>
             <p className="rapport-tatt-av">
               <Person />
-              Tatt av deg
+              Tatt av Alex Berg (leietaker)
             </p>
           </figure>
           <figure className="rapport-figur">
