@@ -1,0 +1,118 @@
+.sml-overskrifter {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.sml-overskrift {
+  margin: 0;
+  font: var(--overskrift);
+}
+
+.sml-glider {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bilde-utflytting);
+}
+
+.sml-bilde {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sml-bilde-utflytting {
+  background: var(--bilde-utflytting);
+}
+
+.sml-bilde-innflytting {
+  background: var(--bilde-innflytting);
+}
+
+.sml-strek {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--handling);
+  transform: translateX(-1px);
+  pointer-events: none;
+}
+
+.sml-hank {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gruppe);
+  color: var(--handling);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: var(--overskrift);
+}
+
+.sml-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.sml-hint {
+  margin: 8px 0 24px;
+  text-align: center;
+  font: var(--tekst-liten);
+  color: var(--tekst-dempet);
+}
+
+.sml-nær-tittel {
+  margin: 0 0 4px;
+  font: var(--overskrift);
+}
+
+.sml-nærbilder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.sml-nær {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.sml-nær-tekst {
+  font: var(--tekst-liten);
+  color: var(--tekst-dempet);
+}
+
+.sml-nær-ramme {
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bilde-innflytting);
+}
+
+.sml-nær-utflytting {
+  background: var(--bilde-utflytting);
+}
+
+.sml-nær-ramme img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(2.5);
+  transform-origin: 90% 93%;
+}

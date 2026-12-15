@@ -1,0 +1,76 @@
+.rapport-del {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.rapport-etikett {
+  margin: 0 16px;
+  font: var(--tekst-liten);
+  color: var(--tekst-dempet);
+}
+
+.rapport-kort {
+  background: var(--gruppe);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.rapport-bilder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.rapport-figur {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.rapport-bildetittel {
+  font: var(--overskrift);
+}
+
+.rapport-bilde {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--bilde-innflytting);
+}
+
+.rapport-bilde-utflytting {
+  object-fit: contain;
+  background: var(--bilde-utflytting);
+}
+
+.rapport-sporsmal {
+  display: block;
+  font: var(--overskrift);
+  margin-bottom: 12px;
+}
+
+.rapport-kommentar {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  background: var(--bakgrunn);
+  font: var(--tekst-vanlig);
+  font-size: 16px;
+  color: var(--tekst);
+  resize: vertical;
+}
+
+.rapport-kommentar::placeholder {
+  color: var(--tekst-svak);
+}
+
+.rapport-hint {
+  margin: 0;
+  text-align: center;
+  font: var(--tekst-liten);
+  color: var(--tekst-dempet);
+}
