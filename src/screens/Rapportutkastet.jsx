@@ -8,6 +8,9 @@ import useBekreftetSak from "../state/useBekreftetSak";
 import ovnUtflytting from "../assets/ovn-utflytting.jpg";
 import "./Rapportutkastet.css";
 
+const svarskjema =
+  "https://docs.google.com/forms/d/e/1FAIpQLSfhYDise_i8UhM13GGYTp_dt4DEVrk5zSI8refvlxhKorv7_w/viewform?usp=dialog";
+
 export default function Rapportutkastet({ gaTilbake }) {
   const { bilde } = useBekreftetSak();
   const [kommentar, setKommentar] = useState("");
@@ -29,7 +32,13 @@ export default function Rapportutkastet({ gaTilbake }) {
               ? "Utleier får de to bildene og kommentaren din."
               : "Skriv hva du ser først."}
           </p>
-          <Knappbla disabled={!harKommentar}>Se gjennom rapporten</Knappbla>
+          <Knappbla
+            href={harKommentar ? svarskjema : undefined}
+            target="_blank"
+            disabled={!harKommentar}
+          >
+            Se gjennom rapporten
+          </Knappbla>
         </>
       }
     >

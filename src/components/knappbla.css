@@ -18,7 +18,7 @@ a.knappbla {
     text-decoration: none;
 }
 .knappbla:disabled {
-    background-color: var(--linje);
-    color: var(--tekst-svak);
+    background-color: var(--knapp-av);
+    color: var(--knapp-av-tekst);
     cursor: default;
 }
