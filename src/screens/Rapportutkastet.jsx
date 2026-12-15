@@ -1,20 +1,40 @@
 // Figma: «5a Rapportutkastet (tom kommentar)» og «5f Rapportutkastet (utfylt)»
 // Skjermen tar imot:
-//   gaTilbake – funksjon fra App som går til forrige skjerm (Ovnen ved innflytting)
+//   gaTilbake – funksjon fra App som går til forrige skjerm (Sammenlign ovnsdøra)
 import { useState } from "react";
 import Skjerm from "../components/Skjerm";
 import Knappbla from "../components/knappbla";
 import useBekreftetSak from "../state/useBekreftetSak";
 import ovnUtflytting from "../assets/ovn-utflytting.jpg";
 import "./Rapportutkastet.css";
+import { skrivTid } from "../state/tid";
 
 const svarskjema =
   "https://docs.google.com/forms/d/e/1FAIpQLSfhYDise_i8UhM13GGYTp_dt4DEVrk5zSI8refvlxhKorv7_w/viewform?usp=dialog";
 
+function Person() {
+  return (
+    <svg className="rapport-ikon" viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="8" cy="5" r="3" />
+      <path d="M2 15c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z" />
+    </svg>
+  );
+}
+
+function Hake() {
+  return (
+    <svg className="rapport-hake" viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="10" cy="10" r="10" />
+      <path d="M5.5 10.5l3 3 6-6.5" />
+    </svg>
+  );
+}
+
 export default function Rapportutkastet({ gaTilbake }) {
-  const { bilde } = useBekreftetSak();
+  const { bilde, tid, svarTid, status } = useBekreftetSak();
   const [kommentar, setKommentar] = useState("");
   const harKommentar = kommentar.trim() !== "";
+  const utflyttingDato = skrivTid(new Date());
 
   return (
     <Skjerm
@@ -54,6 +74,11 @@ export default function Rapportutkastet({ gaTilbake }) {
                 className="rapport-bilde"
               />
             )}
+            <p className="rapport-dato">{tid}</p>
+            <p className="rapport-tatt-av">
+              <Person />
+              Tatt av Alex Berg (leietaker)
+            </p>
           </figure>
           <figure className="rapport-figur">
             <figcaption className="rapport-bildetittel">Utflytting</figcaption>
@@ -62,6 +87,11 @@ export default function Rapportutkastet({ gaTilbake }) {
               alt="Ovnen ved utflytting"
               className="rapport-bilde rapport-bilde-utflytting"
             />
+            <p className="rapport-dato">{utflyttingDato}</p>
+            <p className="rapport-tatt-av">
+              <Person />
+              Tatt av Kari Nilsen (utleier)
+            </p>
           </figure>
         </div>
       </section>
@@ -82,6 +112,21 @@ export default function Rapportutkastet({ gaTilbake }) {
           />
         </div>
       </section>
+
+      {status === "bekreftet" && (
+        <section className="rapport-del">
+          <div className="rapport-kort rapport-bekreftet">
+            <span>Innflyttingsbildet</span>
+            <span className="rapport-bekreftet-hoyre">
+              <span className="rapport-bekreftet-merke">
+                <Hake />
+                Bekreftet av begge
+              </span>
+              <span className="rapport-bekreftet-dato">{svarTid}</span>
+            </span>
+          </div>
+        </section>
+      )}
     </Skjerm>
   );
 }
