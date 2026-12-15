@@ -26,6 +26,7 @@
   margin: 0;
   display: grid;
   gap: 8px;
+  align-content: start;
 }
 
 .rapport-bildetittel {
@@ -71,6 +72,70 @@
 .rapport-hint {
   margin: 0;
   text-align: center;
+  font: var(--tekst-liten);
+  color: var(--tekst-dempet);
+}
+
+.rapport-dato,
+.rapport-tatt-av {
+  margin: 0;
+  font: var(--tekst-liten);
+  color: var(--tekst-dempet);
+}
+
+.rapport-tatt-av {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.rapport-ikon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  fill: var(--tekst-svak);
+}
+
+.rapport-bekreftet {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.rapport-bekreftet-hoyre {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+}
+
+.rapport-bekreftet-merke {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: var(--overskrift);
+  color: var(--bekreftet);
+}
+
+.rapport-hake {
+  width: 20px;
+  height: 20px;
+}
+
+.rapport-hake circle {
+  fill: var(--gronn);
+}
+
+.rapport-hake path {
+  fill: none;
+  stroke: var(--gruppe);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rapport-bekreftet-dato {
   font: var(--tekst-liten);
   color: var(--tekst-dempet);
 }
