@@ -7,12 +7,10 @@ import Knappbla from "../components/knappbla";
 import useBekreftetSak from "../state/useBekreftetSak";
 import ovnUtflytting from "../assets/ovn-utflytting.jpg";
 import "./Rapportutkastet.css";
+import { skrivTid } from "../state/tid";
 
 const svarskjema =
   "https://docs.google.com/forms/d/e/1FAIpQLSfhYDise_i8UhM13GGYTp_dt4DEVrk5zSI8refvlxhKorv7_w/viewform?usp=dialog";
-
-// Utflyttingsbildet er en tegning fra Figma, så datoen står fast.
-const utflyttingDato = "23.11.2026";
 
 function Person() {
   return (
@@ -36,6 +34,7 @@ export default function Rapportutkastet({ gaTilbake }) {
   const { bilde, tid, svarTid, status } = useBekreftetSak();
   const [kommentar, setKommentar] = useState("");
   const harKommentar = kommentar.trim() !== "";
+  const utflyttingDato = skrivTid(new Date());
 
   return (
     <Skjerm
