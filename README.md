@@ -64,3 +64,4 @@ Vil du åpne rett på en skjerm, legger du `?skjerm=navn` bak adressen, for ekse
 - Hver lager sin egen branch for dagen og pusher én commit per levering, med saken først i meldingen, for eksempel «F15: Levering 2, skjerm 6».
 - En av oss går gjennom alle pull requester mot Figma og klikker seg gjennom flyten før de merges. Den personens egne pull requester går en annen gjennom.
 - Lappene og timene står i Scrumwise, og hver lapp settes til Done når pull requesten er merget.
+- Definisjonen av ferdig og kodereglene står i [KODEREGLER.md](KODEREGLER.md).
